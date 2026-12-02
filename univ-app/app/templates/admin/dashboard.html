@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Administration | {{ site_name }}{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="section-title mb-0">Gestion des annonces</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">+ Nouvelle annonce</button>
+  </div>
+  <div class="table-responsive bg-white shadow-sm rounded">
+    <table class="table table-univ table-hover align-middle mb-0">
+      <thead><tr><th>#</th><th>Titre</th><th>Date</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        {% for n in news %}
+        <tr>
+          <td>{{ n.id }}</td><td>{{ n.title }}</td><td>{{ n.created_at.strftime('%d/%m/%Y') }}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#edit{{ n.id }}">Modifier</button>
+            <form method="post" action="/admin/delete/{{ n.id }}" class="d-inline" onsubmit="return confirm('Supprimer cette annonce ?');">
+              <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}<tr><td colspan="4" class="text-center text-muted py-4">Aucune annonce.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% for n in news %}
+<div class="modal fade" id="edit{{ n.id }}" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="post" action="/admin/edit/{{ n.id }}" class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Modifier l'annonce</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label">Titre</label><input type="text" name="title" class="form-control" value="{{ n.title }}" required></div>
+        <div class="mb-3"><label class="form-label">Contenu</label><textarea name="content" rows="5" class="form-control" required>{{ n.content }}</textarea></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button><button class="btn btn-primary">Enregistrer</button></div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+<div class="modal fade" id="addModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="post" action="/admin/add" class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Nouvelle annonce</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label">Titre</label><input type="text" name="title" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label">Contenu</label><textarea name="content" rows="5" class="form-control" required></textarea></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button><button class="btn btn-primary">Publier</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

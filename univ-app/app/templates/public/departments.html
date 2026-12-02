@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Départements | {{ site_name }}{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="section-title">Départements</h2>
+  <div class="row g-4">
+    {% for d in deps %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-dept h-100 {% if loop.first %}featured{% endif %}"><div class="card-body">
+        <div class="icon">{{ d.icon or '🏛️' }}</div>
+        <h5 class="card-title mt-2">{{ d.name }}</h5>
+        <p class="card-text">{{ d.description }}</p>
+      </div></div>
+    </div>
+    {% else %}<p class="text-muted">Aucun département enregistré.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Annonces | {{ site_name }}{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="section-title">Annonces et actualités</h2>
+  {% for n in news %}
+  <div class="card card-univ mb-3"><div class="card-body">
+    <div class="date">{{ n.created_at.strftime('%d/%m/%Y à %H:%M') }}</div>
+    <h5 class="card-title mt-1">{{ n.title }}</h5>
+    <p class="card-text">{{ n.content }}</p>
+  </div></div>
+  {% else %}<p class="text-muted">Aucune annonce pour le moment.</p>{% endfor %}
+</div>
+{% endblock %}

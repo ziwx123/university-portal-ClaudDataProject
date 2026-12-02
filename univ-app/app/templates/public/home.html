@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Accueil | {{ site_name }}{% endblock %}
+{% block content %}
+<section class="hero text-center">
+  <div class="container">
+    <img src="{{ url_for('static', filename='img/logo.svg') }}" height="90" class="mb-3" alt="Logo">
+    <h1 class="display-5">{{ site_name }}</h1>
+    <p class="lead mt-3 mb-4">Portail d'information et d'annonces universitaires</p>
+    <a href="/departments" class="btn btn-gold btn-lg me-2">Nos départements</a>
+    <a href="/news" class="btn btn-outline-light btn-lg">Annonces</a>
+  </div>
+</section>
+<section class="container mt-5">
+  <h2 class="section-title">Notre université</h2>
+  <p>L'Université de Boumerdès propose des formations dans plusieurs domaines scientifiques et technologiques, à travers ses différents départements.
+  Elle accueille les étudiants dans un environnement universitaire dédié à la formation, à la recherche et à la réussite académique.</p>
+</section>
+<section class="container mt-5">
+  <h2 class="section-title">Dernières annonces</h2>
+  <div class="row g-4">
+    {% for n in news %}
+    <div class="col-md-4">
+      <div class="card card-univ h-100"><div class="card-body">
+        <div class="date">{{ n.created_at.strftime('%d/%m/%Y') }}</div>
+        <h5 class="card-title mt-1">{{ n.title }}</h5>
+        <p class="card-text">{{ (n.content or '')[:120] }}{% if n.content and n.content|length > 120 %}…{% endif %}</p>
+      </div></div>
+    </div>
+    {% else %}<p class="text-muted">Aucune annonce pour le moment.</p>{% endfor %}
+  </div>
+  <div class="text-center mt-4"><a href="/news" class="btn btn-primary">Toutes les annonces</a></div>
+</section>
+{% endblock %}

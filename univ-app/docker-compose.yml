@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: univ
+      POSTGRES_USER: univ
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U univ -d univ"]
+      interval: 5s
+      retries: 10
+    # Pas de "ports:" => la base n'est pas exposée à l'extérieur
+
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://univ:${DB_PASSWORD}@db:5432/univ
+      SECRET_KEY: ${SECRET_KEY}
+      ADMIN_USER: ${ADMIN_USER}
+      ADMIN_PASS: ${ADMIN_PASS}
+    ports:
+      - "8000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend]
+
+networks:
+  backend:
+
+volumes:
+  pgdata:
